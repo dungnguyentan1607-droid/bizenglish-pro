@@ -1,0 +1,67 @@
+:root{
+  --bg:#141f1e; --bg-2:#1a2928; --card:#1e2e2d; --card-2:#243736; --line:#2c4140;
+  --brand:#124340; --brand-2:#0f3a37;
+  --teal:#3fc9b5; --teal-d:#2aa896; --teal-h:#5ad9c6; --on-teal:#06211e;
+  --coral:#f08a84; --coral-d:#e0645d; --on-coral:#3a0d0a;
+  --text:#e9f1ef; --muted:#9db2ae; --dim:#6f8985;
+  --ok:#43c48a; --bad:#ef6a62; --warn:#f0b84a; --ok-bg:#143a2b;
+  --topbar:rgba(20,31,30,.92); --topbar-line:#1b2c2b; --field:#182625; --chip:#192826; --btn-line:#3a5a57;
+  --track:#2a3f3d; --lvl:#1a2a29; --lvl-hover:#34524f; --lvl-on:#16302e; --badge:#2f3f3e;
+  --hero:#103c39; --hero-line:#1f6b63; --hero-row:#0f3532; --node:#223332; --dash:#2c5a56;
+  --row-line:#263a38; --code:#16282a; --scroll:#2f4644; --toast:#0c1514; --mark:rgba(63,201,181,.22);
+  --radius:22px; --radius-s:14px;
+  --font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#f6f0e2; --bg-2:#f1e9d6; --card:#fffaf0; --card-2:#fbf3e3; --line:#e3d8c1;
+  --brand:#d4ebe4; --brand-2:#c3e2d9;
+  --teal:#17806f; --teal-d:#126b5d; --teal-h:#1d9584; --on-teal:#ffffff;
+  --coral:#c9564e; --coral-d:#b04840; --on-coral:#ffffff;
+  --text:#2c2a25; --muted:#6b665a; --dim:#938d7e;
+  --ok:#2e8b57; --bad:#c4473f; --warn:#b07a1c; --ok-bg:#ddefe2;
+  --topbar:rgba(246,240,226,.94); --topbar-line:#e6dcc6; --field:#fbf6ea; --chip:#f5edda; --btn-line:#cbbd9d;
+  --track:#e7dec9; --lvl:#f6eedc; --lvl-hover:#d6c7a6; --lvl-on:#e2f1ec; --badge:#ebe1ca;
+  --hero:#e5f1ea; --hero-line:#b3d8cb; --hero-row:#f3f8f2; --node:#fbf3e3; --dash:#c8b994;
+  --row-line:#ece2cd; --code:#f7f0e0; --scroll:#d4c6a6; --toast:#fffaf0; --mark:rgba(23,128,111,.16);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.1}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:8px}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--toast);border:1px solid var(--line);color:var(--text);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:999}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Nút góc phải topbar: sáng/tối + tài khoản */
+.top-r{position:absolute;right:20px;display:flex;align-items:center;gap:8px}
+.ibtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid var(--line);background:var(--chip);color:var(--text);border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.ibtn:hover{border-color:var(--teal)}
+.ibtn.round{width:38px;padding:0;justify-content:center;font-size:17px}
+.flame{font-size:.8em;margin-right:4px}.flame.off{filter:grayscale(1);opacity:.35}
+
+/* Loa phát âm */
+.spk{border:1px solid var(--line);background:var(--chip);color:var(--text);width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;display:inline-grid;place-items:center;vertical-align:middle;margin:0 4px;padding:0}
+.spk:hover{border-color:var(--teal);background:var(--lvl-on)}
+.spk.big{width:48px;height:48px;font-size:22px;margin-top:14px}
+
+/* Đăng nhập + hộp thoại tài khoản */
+.gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:auto}
+.gate-box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px}
+.gate-box .brand-main{font-size:36px;font-weight:800;letter-spacing:-.04em}.gate-box .brand-main b{color:var(--coral)}
+.gate-box h2{font-size:30px;margin:18px 0 6px}
+.gate-box label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.gate-box .field{width:100%;min-width:0}
+.gate-box .btn{width:100%;justify-content:center;margin-top:22px}
+.gate-msg{min-height:22px;margin-top:12px;color:var(--bad);font-size:14px}
+.gate-msg.ok{color:var(--ok)}
+.gate-x{float:right;border:0;background:none;color:var(--muted);font-size:20px}
+.pw{position:relative}.pw .field{padding-right:46px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-size:16px;padding:6px}
+.gate.ov{background:rgba(8,14,14,.6);z-index:310}
+.gate-box .brand-sub{font-size:10px;letter-spacing:.35em;font-weight:700;color:var(--muted);margin-top:2px}
